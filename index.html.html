@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaishnavi 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff66b2, #ff99cc);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #ff1493;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 34px;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.glow {
+    font-size: 45px;
+    color: #fff;
+    text-shadow: 0 0 10px #fff,
+                 0 0 20px #ff1493,
+                 0 0 40px #ff69b4,
+                 0 0 60px #ff1493;
+    animation: glowAnim 1.5s infinite alternate;
+}
+
+@keyframes glowAnim {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff1493; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4; }
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background-color: #ff1493;
+    color: white;
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff1493;
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContent">
+    <h1>Vaishnavi, will you be my Valentine? 💘</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<audio id="awwSound">
+    <source src="https://www.myinstants.com/media/sounds/aww-sound-effect.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 400);
+
+// No button jump
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Yes click
+document.getElementById("yesBtn").addEventListener("click", function() {
+
+    document.getElementById("awwSound").play();
+
+    confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+
+    document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff66b2,#ff99cc);text-align:center;">
+            <div class="glow">Yaaaay Vaishnavi 💖<br>said YES! 🥰🎉</div>
+        </div>
+    `;
+
+    setTimeout(() => {
+        html2canvas(document.body).then(canvas => {
+            let link = document.createElement('a');
+            link.download = 'Vaishnavi_Valentine.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }, 1500);
+});
+</script>
+
+</body>
+</html>
